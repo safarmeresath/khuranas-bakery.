@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khurana's Bakery | Digital Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f1e7;--ink:#211b17;--gold:#b18a50;--muted:#786e63}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+header{text-align:center;padding:38px 18px 25px;background:#211b17;color:#f7f1e7}
+.logo{font-family:'Playfair Display',serif;font-size:38px;letter-spacing:1px}
+.tag{color:#d7bd91;font-size:12px;letter-spacing:3px;margin-top:8px}
+.since{font-size:11px;color:#c8bca9;margin-top:12px;letter-spacing:2px}
+.hero{height:210px;background:linear-gradient(#0005,#0008),url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1200&q=85') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px}
+.hero h1{font:600 32px 'Playfair Display',serif;margin:0}
+.hero p{font-size:13px;letter-spacing:2px}
+main{max-width:850px;margin:auto;padding:26px 16px 50px}
+.intro{text-align:center;margin:8px 0 25px}
+.intro h2{font:600 27px 'Playfair Display',serif;margin:0}
+.intro p{color:var(--muted);font-size:13px}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.tabs button{border:1px solid #c7b89f;background:transparent;padding:10px 20px;border-radius:30px;color:var(--ink);font-weight:600;cursor:pointer}
+.tabs button.active{background:var(--ink);color:white;border-color:var(--ink)}
+.search{width:100%;padding:14px 16px;border:1px solid #d8cbb8;border-radius:10px;background:#fffaf2;font:inherit;margin-bottom:25px;outline:none}
+.section-title{font:600 24px 'Playfair Display',serif;margin:28px 0 14px;border-bottom:1px solid #d6c6ad;padding-bottom:10px}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.item{background:#fffaf2;border:1px solid #e6dac8;border-radius:12px;padding:17px 15px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item h3{font-size:14px;margin:0 0 6px;font-weight:600}
+.item small{color:var(--muted);font-size:11px}
+.price{font-weight:700;color:#9b7138;white-space:nowrap;font-size:14px}
+footer{text-align:center;background:#211b17;color:#eee2d0;padding:28px 15px;font-size:12px;line-height:1.9}
+footer strong{font:600 22px 'Playfair Display',serif}
+@media(max-width:520px){.menu-grid{grid-template-columns:1fr}.logo{font-size:33px}.hero{height:180px}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Khurana's</div>
+  <div class="tag">BAKERY & CAKE SHOP</div>
+  <div class="since">CREATING DELICIOUS MEMORIES · SINCE 1991</div>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>A Taste You'll Remember</h1>
+    <p>FRESH · DELICIOUS · MADE WITH LOVE</p>
+  </div>
+</div>
+
+<main>
+  <div class="intro">
+    <h2>Our Menu</h2>
+    <p>Discover your favourites at Khurana's Bakery.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="active" onclick="showCategory('all',this)">All Items</button>
+    <button onclick="showCategory('beverages',this)">Beverages</button>
+    <button onclick="showCategory('savouries',this)">Savouries</button>
+  </div>
+
+  <input class="search" id="search" type="search" placeholder="Search your favourite item..." oninput="renderMenu()">
+  <div id="menu"></div>
+</main>
+
+<footer>
+  <strong>Khurana's Bakery</strong><br>
+  Creating Delicious Memories<br>
+  Since 1991
+</footer>
+
+<script>
+const items=[
+["Iced Lemon Tea",140,"beverages"],
+["Iced Lemonade",140,"beverages"],
+["Classic Vanilla Shake",160,"beverages"],
+["Mango Madness",160,"beverages"],
+["Strawberry Blast",160,"beverages"],
+["Chocolate Indulgence",180,"beverages"],
+["Oreo Vanilla",180,"beverages"],
+["Kitkat Krunch",180,"beverages"],
+["Biscoff Toffee",220,"beverages"],
+["Blueberry Burst",220,"beverages"],
+["Truffle Cake Shake Delight",240,"beverages"],
+["Veg Junglee Sandwich",110,"savouries"],
+["Veg Coleslaw Sandwich",140,"savouries"],
+["Bombay S/W",160,"savouries"],
+["Veg Club",160,"savouries"],
+["Paneer Makhani Sandwich",180,"savouries"],
+["Crispy Chinese Burger",160,"savouries"],
+["Cottage Cheese Burger",200,"savouries"],
+["Veggie Pizza (8\")",240,"savouries"],
+["Paneer Tikka Pizza (8\")",260,"savouries"],
+["Butter Paneer Wrap",160,"savouries"]
+];
+let category="all";
+function showCategory(value,button){
+ category=value;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderMenu();
+}
+function renderMenu(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const menu=document.getElementById("menu");
+ menu.innerHTML="";
+ const groups=[
+ ["beverages","Beverages"],
+ ["savouries","Savouries"]
+ ];
+ groups.forEach(([key,title])=>{
+  if(category!=="all"&&category!==key)return;
+  const filtered=items.filter(i=>i[2]===key&&i[0].toLowerCase().includes(term));
+  if(!filtered.length)return;
+  const section=document.createElement("section");
+  const heading=document.createElement("h2");
+  heading.className="section-title";
+  heading.textContent=title;
+  section.appendChild(heading);
+  const grid=document.createElement("div");
+  grid.className="menu-grid";
+  filtered.forEach(i=>{
+   const card=document.createElement("div");
+   card.className="item";
+   const info=document.createElement("div");
+   const name=document.createElement("h3");
+   name.textContent=i[0];
+   const note=document.createElement("small");
+   note.textContent="Khurana's Special";
+   info.append(name,note);
+   const price=document.createElement("div");
+   price.className="price";
+   price.textContent="₹"+i[1];
+   card.append(info,price);
+   grid.appendChild(card);
+  });
+  section.appendChild(grid);
+  menu.appendChild(section);
+ });
+ if(!menu.children.length)menu.textContent="No items found.";
+}
+renderMenu();
+</script>
+</body>
+</html>
