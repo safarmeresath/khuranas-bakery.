@@ -1,0 +1,23 @@
+[
+  { "name": "Iced Lemon Tea", "price": 140, "category": "beverages" },
+  { "name": "Iced Lemonade", "price": 140, "category": "beverages" },
+  { "name": "Classic Vanilla Shake", "price": 160, "category": "beverages" },
+  { "name": "Mango Madness", "price": 160, "category": "beverages" },
+  { "name": "Strawberry Blast", "price": 160, "category": "beverages" },
+  { "name": "Chocolate Indulgence", "price": 180, "category": "beverages" },
+  { "name": "Oreo Vanilla", "price": 180, "category": "beverages" },
+  { "name": "Kitkat Krunch", "price": 180, "category": "beverages" },
+  { "name": "Biscoff Toffee", "price": 220, "category": "beverages" },
+  { "name": "Blueberry Burst", "price": 220, "category": "beverages" },
+  { "name": "Truffle Cake Shake Delight", "price": 240, "category": "beverages" },
+  { "name": "Veg Junglee Sandwich", "price": 110, "category": "savouries" },
+  { "name": "Veg Coleslaw Sandwich", "price": 140, "category": "savouries" },
+  { "name": "Bombay S/W", "price": 160, "category": "savouries" },
+  { "name": "Veg Club", "price": 160, "category": "savouries" },
+  { "name": "Paneer Makhani Sandwich", "price": 180, "category": "savouries" },
+  { "name": "Crispy Chinese Burger", "price": 160, "category": "savouries" },
+  { "name": "Cottage Cheese Burger", "price": 200, "category": "savouries" },
+  { "name": "Veggie Pizza (8\")", "price": 240, "category": "savouries" },
+  { "name": "Paneer Tikka Pizza (8\")", "price": 260, "category": "savouries" },
+  { "name": "Butter Paneer Wrap", "price": 160, "category": "savouries" }
+]
